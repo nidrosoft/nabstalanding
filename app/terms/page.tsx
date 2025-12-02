@@ -1,14 +1,41 @@
 import LegalLayout from '@/components/layout/LegalLayout'
+import { DocumentText } from 'iconsax-react'
 
 export const metadata = {
   title: 'Terms of Service - nabsta',
   description: 'Read the terms and conditions for using the nabsta marketplace.',
 }
 
+const tableOfContents = [
+  { id: 'acceptance', title: '1. Acceptance of Terms' },
+  { id: 'eligibility', title: '2. Eligibility' },
+  { id: 'account', title: '3. Account Registration' },
+  { id: 'conduct', title: '4. User Conduct' },
+  { id: 'prohibited', title: '5. Prohibited Items' },
+  { id: 'listings', title: '6. Listings and Transactions' },
+  { id: 'fees', title: '7. Fees' },
+  { id: 'ip', title: '8. Intellectual Property' },
+  { id: 'privacy', title: '9. Privacy' },
+  { id: 'disclaimers', title: '10. Disclaimers' },
+  { id: 'liability', title: '11. Limitation of Liability' },
+  { id: 'indemnification', title: '12. Indemnification' },
+  { id: 'disputes', title: '13. Dispute Resolution' },
+  { id: 'termination', title: '14. Termination' },
+  { id: 'governing-law', title: '15. Governing Law' },
+  { id: 'severability', title: '16. Severability' },
+  { id: 'contact', title: '17. Contact Us' },
+]
+
 export default function TermsOfService() {
   return (
-    <LegalLayout title="Terms of Service" lastUpdated="December 2, 2024">
-      <h2>1. Acceptance of Terms</h2>
+    <LegalLayout 
+      title="Terms of Service" 
+      subtitle="Please read these terms carefully before using nabsta. By using our service, you agree to be bound by these terms."
+      lastUpdated="December 2, 2024"
+      icon={<DocumentText size={28} className="text-white" variant="Bold" />}
+      tableOfContents={tableOfContents}
+    >
+      <h2 id="acceptance">1. Acceptance of Terms</h2>
       <p>
         Welcome to nabsta! These Terms of Service ("Terms") govern your access to and use of the nabsta mobile 
         application, website, and services (collectively, the "Service"). By accessing or using our Service, 
@@ -19,7 +46,7 @@ export default function TermsOfService() {
         your acceptance of the modified Terms.
       </p>
 
-      <h2>2. Eligibility</h2>
+      <h2 id="eligibility">2. Eligibility</h2>
       <p>To use nabsta, you must:</p>
       <ul>
         <li>Be at least 18 years old or the age of majority in your jurisdiction</li>
@@ -31,7 +58,7 @@ export default function TermsOfService() {
         By using nabsta, you represent and warrant that you meet all eligibility requirements.
       </p>
 
-      <h2>3. Account Registration</h2>
+      <h2 id="account">3. Account Registration</h2>
       <p>
         To access certain features of our Service, you must create an account. When creating an account, you agree to:
       </p>
@@ -47,7 +74,7 @@ export default function TermsOfService() {
         at our sole discretion.
       </p>
 
-      <h2>4. User Conduct</h2>
+      <h2 id="conduct">4. User Conduct</h2>
       <p>When using nabsta, you agree NOT to:</p>
       <ul>
         <li>Violate any applicable laws, regulations, or third-party rights</li>
@@ -64,7 +91,7 @@ export default function TermsOfService() {
         <li>Engage in price manipulation or shill bidding</li>
       </ul>
 
-      <h2>5. Prohibited Items</h2>
+      <h2 id="prohibited">5. Prohibited Items</h2>
       <p>The following items are strictly prohibited from being listed on nabsta:</p>
       <ul>
         <li>Illegal drugs, controlled substances, and drug paraphernalia</li>
@@ -84,7 +111,7 @@ export default function TermsOfService() {
         We reserve the right to remove any listing and suspend accounts that violate these prohibitions.
       </p>
 
-      <h2>6. Listings and Transactions</h2>
+      <h2 id="listings">6. Listings and Transactions</h2>
       <h3>6.1 Creating Listings</h3>
       <p>When creating a listing, you agree to:</p>
       <ul>
@@ -108,13 +135,13 @@ export default function TermsOfService() {
         <li>Resolving any disputes with other users</li>
       </ul>
 
-      <h2>7. Fees</h2>
+      <h2 id="fees">7. Fees</h2>
       <p>
         nabsta is currently free to use for listing and browsing items. We reserve the right to introduce fees 
         for certain features or services in the future. Any fees will be clearly communicated before they apply.
       </p>
 
-      <h2>8. Intellectual Property</h2>
+      <h2 id="ip">8. Intellectual Property</h2>
       <h3>8.1 Our Content</h3>
       <p>
         The Service and its original content, features, and functionality are owned by nabsta and are protected 
@@ -129,13 +156,13 @@ export default function TermsOfService() {
         with operating and promoting the Service.
       </p>
 
-      <h2>9. Privacy</h2>
+      <h2 id="privacy">9. Privacy</h2>
       <p>
         Your privacy is important to us. Please review our <a href="/privacy">Privacy Policy</a> to understand 
         how we collect, use, and protect your information.
       </p>
 
-      <h2>10. Disclaimers</h2>
+      <h2 id="disclaimers">10. Disclaimers</h2>
       <p>
         THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR 
         IMPLIED. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, SECURE, OR ERROR-FREE.
@@ -145,7 +172,7 @@ export default function TermsOfService() {
         ADVERTISED BY USERS. WE ARE NOT RESPONSIBLE FOR THE CONDUCT OF ANY USER.
       </p>
 
-      <h2>11. Limitation of Liability</h2>
+      <h2 id="liability">11. Limitation of Liability</h2>
       <p>
         TO THE MAXIMUM EXTENT PERMITTED BY LAW, NABSTA SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, 
         SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR GOODWILL, ARISING 
@@ -156,7 +183,7 @@ export default function TermsOfService() {
         YOU PAID US, IF ANY, IN THE PAST 12 MONTHS.
       </p>
 
-      <h2>12. Indemnification</h2>
+      <h2 id="indemnification">12. Indemnification</h2>
       <p>
         You agree to indemnify, defend, and hold harmless nabsta, its officers, directors, employees, and 
         agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising 
@@ -164,33 +191,33 @@ export default function TermsOfService() {
         another party.
       </p>
 
-      <h2>13. Dispute Resolution</h2>
+      <h2 id="disputes">13. Dispute Resolution</h2>
       <p>
         Any disputes arising from these Terms or your use of the Service shall be resolved through binding 
         arbitration in accordance with the rules of the American Arbitration Association. You agree to waive 
         your right to a jury trial and to participate in class action lawsuits.
       </p>
 
-      <h2>14. Termination</h2>
+      <h2 id="termination">14. Termination</h2>
       <p>
         We may terminate or suspend your account and access to the Service immediately, without prior notice 
         or liability, for any reason, including if you breach these Terms. Upon termination, your right to 
         use the Service will immediately cease.
       </p>
 
-      <h2>15. Governing Law</h2>
+      <h2 id="governing-law">15. Governing Law</h2>
       <p>
         These Terms shall be governed by and construed in accordance with the laws of the State of California, 
         United States, without regard to its conflict of law provisions.
       </p>
 
-      <h2>16. Severability</h2>
+      <h2 id="severability">16. Severability</h2>
       <p>
         If any provision of these Terms is found to be unenforceable, the remaining provisions will continue 
         in full force and effect.
       </p>
 
-      <h2>17. Contact Us</h2>
+      <h2 id="contact">17. Contact Us</h2>
       <p>
         If you have any questions about these Terms, please contact us at:
       </p>

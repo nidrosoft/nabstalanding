@@ -1,14 +1,36 @@
 import LegalLayout from '@/components/layout/LegalLayout'
+import { Lock1 } from 'iconsax-react'
 
 export const metadata = {
   title: 'Privacy Policy - nabsta',
   description: 'Learn how nabsta collects, uses, and protects your personal information.',
 }
 
+const tableOfContents = [
+  { id: 'introduction', title: '1. Introduction' },
+  { id: 'information-we-collect', title: '2. Information We Collect' },
+  { id: 'how-we-use', title: '3. How We Use Your Information' },
+  { id: 'how-we-share', title: '4. How We Share Your Information' },
+  { id: 'data-retention', title: '5. Data Retention' },
+  { id: 'data-security', title: '6. Data Security' },
+  { id: 'your-rights', title: '7. Your Rights and Choices' },
+  { id: 'childrens-privacy', title: "8. Children's Privacy" },
+  { id: 'international', title: '9. International Data Transfers' },
+  { id: 'california', title: '10. California Privacy Rights' },
+  { id: 'changes', title: '11. Changes to This Policy' },
+  { id: 'contact', title: '12. Contact Us' },
+]
+
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="December 2, 2024">
-      <h2>1. Introduction</h2>
+    <LegalLayout 
+      title="Privacy Policy" 
+      subtitle="Your privacy matters to us. Learn how we collect, use, and protect your personal information."
+      lastUpdated="December 2, 2024"
+      icon={<Lock1 size={28} className="text-white" variant="Bold" />}
+      tableOfContents={tableOfContents}
+    >
+      <h2 id="introduction">1. Introduction</h2>
       <p>
         Welcome to nabsta ("we," "our," or "us"). We are committed to protecting your privacy and ensuring 
         the security of your personal information. This Privacy Policy explains how we collect, use, disclose, 
@@ -19,7 +41,7 @@ export default function PrivacyPolicy() {
         If you do not agree with our policies and practices, please do not use our Service.
       </p>
 
-      <h2>2. Information We Collect</h2>
+      <h2 id="information-we-collect">2. Information We Collect</h2>
       
       <h3>2.1 Information You Provide to Us</h3>
       <p>We collect information you voluntarily provide when using our Service, including:</p>
@@ -48,7 +70,7 @@ export default function PrivacyPolicy() {
         <li>Analytics providers to help us understand app usage</li>
       </ul>
 
-      <h2>3. How We Use Your Information</h2>
+      <h2 id="how-we-use">3. How We Use Your Information</h2>
       <p>We use the information we collect to:</p>
       <ul>
         <li>Provide, maintain, and improve our Service</li>
@@ -62,7 +84,7 @@ export default function PrivacyPolicy() {
         <li>Send promotional communications (with your consent)</li>
       </ul>
 
-      <h2>4. How We Share Your Information</h2>
+      <h2 id="how-we-share">4. How We Share Your Information</h2>
       <p>We may share your information in the following circumstances:</p>
       <ul>
         <li><strong>With Other Users:</strong> Your profile information and listings are visible to other users. Messages are shared with the recipients.</li>
@@ -73,7 +95,7 @@ export default function PrivacyPolicy() {
       </ul>
       <p>We do not sell your personal information to third parties.</p>
 
-      <h2>5. Data Retention</h2>
+      <h2 id="data-retention">5. Data Retention</h2>
       <p>
         We retain your personal information for as long as your account is active or as needed to provide you 
         with our Service. We may also retain and use your information to comply with legal obligations, resolve 
@@ -81,7 +103,7 @@ export default function PrivacyPolicy() {
         personal information within 30 days, except where we are required to retain it by law.
       </p>
 
-      <h2>6. Data Security</h2>
+      <h2 id="data-security">6. Data Security</h2>
       <p>
         We implement appropriate technical and organizational measures to protect your personal information 
         against unauthorized access, alteration, disclosure, or destruction. These measures include:
@@ -97,7 +119,7 @@ export default function PrivacyPolicy() {
         strive to protect your information, we cannot guarantee absolute security.
       </p>
 
-      <h2>7. Your Rights and Choices</h2>
+      <h2 id="your-rights">7. Your Rights and Choices</h2>
       <p>You have the following rights regarding your personal information:</p>
       <ul>
         <li><strong>Access:</strong> You can request a copy of the personal information we hold about you.</li>
@@ -111,7 +133,7 @@ export default function PrivacyPolicy() {
         To exercise these rights, please contact us at <a href="mailto:nidrosoft@outlook.com">nidrosoft@outlook.com</a>.
       </p>
 
-      <h2>8. Children's Privacy</h2>
+      <h2 id="childrens-privacy">8. Children's Privacy</h2>
       <p>
         Our Service is not intended for children under 13 years of age. We do not knowingly collect personal 
         information from children under 13. If we discover that we have collected information from a child 
@@ -119,14 +141,14 @@ export default function PrivacyPolicy() {
         please contact us.
       </p>
 
-      <h2>9. International Data Transfers</h2>
+      <h2 id="international">9. International Data Transfers</h2>
       <p>
         Your information may be transferred to and processed in countries other than your country of residence. 
         These countries may have different data protection laws. When we transfer your information, we ensure 
         appropriate safeguards are in place to protect your information.
       </p>
 
-      <h2>10. California Privacy Rights</h2>
+      <h2 id="california">10. California Privacy Rights</h2>
       <p>
         If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA):
       </p>
@@ -137,14 +159,14 @@ export default function PrivacyPolicy() {
         <li>Right to non-discrimination for exercising your CCPA rights</li>
       </ul>
 
-      <h2>11. Changes to This Policy</h2>
+      <h2 id="changes">11. Changes to This Policy</h2>
       <p>
         We may update this Privacy Policy from time to time. We will notify you of any changes by posting the 
         new Privacy Policy on this page and updating the "Last updated" date. We encourage you to review this 
         Privacy Policy periodically for any changes.
       </p>
 
-      <h2>12. Contact Us</h2>
+      <h2 id="contact">12. Contact Us</h2>
       <p>
         If you have any questions about this Privacy Policy or our data practices, please contact us at:
       </p>

@@ -1,20 +1,37 @@
 import LegalLayout from '@/components/layout/LegalLayout'
+import { People } from 'iconsax-react'
 
 export const metadata = {
   title: 'Community Guidelines - nabsta',
   description: 'Learn about the standards and expectations for the nabsta community.',
 }
 
+const tableOfContents = [
+  { id: 'values', title: 'Our Core Values' },
+  { id: 'encourage', title: 'What We Encourage' },
+  { id: 'not-allowed', title: "What's Not Allowed" },
+  { id: 'enforcement', title: 'Enforcement' },
+  { id: 'reporting', title: 'Reporting Violations' },
+  { id: 'together', title: 'Working Together' },
+]
+
 export default function CommunityGuidelines() {
   return (
-    <LegalLayout title="Community Guidelines" lastUpdated="December 2, 2024">
-      <p className="text-lg">
-        nabsta is built on trust, respect, and the shared goal of making local buying and selling 
-        easy and enjoyable. These Community Guidelines outline the standards we expect from all 
-        members of our community. By using nabsta, you agree to follow these guidelines.
-      </p>
+    <LegalLayout 
+      title="Community Guidelines" 
+      subtitle="nabsta is built on trust, respect, and the shared goal of making local buying and selling easy and enjoyable."
+      lastUpdated="December 2, 2024"
+      icon={<People size={28} className="text-white" variant="Bold" />}
+      tableOfContents={tableOfContents}
+    >
+      <div className="legal-highlight">
+        <p className="text-lg font-medium text-gray-800 mb-0">
+          These Community Guidelines outline the standards we expect from all 
+          members of our community. By using nabsta, you agree to follow these guidelines.
+        </p>
+      </div>
 
-      <h2>🌟 Our Core Values</h2>
+      <h2 id="values">Our Core Values</h2>
       
       <h3>Trust</h3>
       <p>
@@ -40,7 +57,7 @@ export default function CommunityGuidelines() {
         Authenticity builds trust and leads to better transactions.
       </p>
 
-      <h2>✅ What We Encourage</h2>
+      <h2 id="encourage">What We Encourage</h2>
 
       <h3>Creating Great Listings</h3>
       <ul>
@@ -68,7 +85,7 @@ export default function CommunityGuidelines() {
         <li>Celebrate successful transactions and positive experiences.</li>
       </ul>
 
-      <h2>❌ What's Not Allowed</h2>
+      <h2 id="not-allowed">What's Not Allowed</h2>
 
       <h3>Prohibited Content</h3>
       <ul>
@@ -103,7 +120,7 @@ export default function CommunityGuidelines() {
         <li><strong>Wrong category:</strong> Intentionally miscategorizing items.</li>
       </ul>
 
-      <h2>⚖️ Enforcement</h2>
+      <h2 id="enforcement">Enforcement</h2>
 
       <h3>How We Enforce Guidelines</h3>
       <p>
@@ -133,7 +150,7 @@ export default function CommunityGuidelines() {
         We review all appeals and will respond within 5 business days.
       </p>
 
-      <h2>🚨 Reporting Violations</h2>
+      <h2 id="reporting">Reporting Violations</h2>
 
       <h3>How to Report</h3>
       <p>
@@ -159,7 +176,7 @@ export default function CommunityGuidelines() {
         but we take all reports seriously.
       </p>
 
-      <h2>🤝 Working Together</h2>
+      <h2 id="together">Working Together</h2>
       <p>
         These guidelines exist to protect our community and ensure nabsta remains a positive place 
         for everyone. By following these standards, you help create a marketplace where neighbors 

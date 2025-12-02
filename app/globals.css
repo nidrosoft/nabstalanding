@@ -496,3 +496,96 @@ img[loading] {
   }
 }
 
+/* Legal Content Styling */
+.legal-content {
+  @apply text-gray-600 leading-relaxed;
+}
+
+.legal-content h2 {
+  @apply text-2xl font-bold text-gray-900 mt-12 mb-6 pb-3 border-b border-gray-100 scroll-mt-28;
+}
+
+.legal-content h2:first-child {
+  @apply mt-0;
+}
+
+.legal-content h3 {
+  @apply text-lg font-semibold text-gray-800 mt-8 mb-4;
+}
+
+.legal-content p {
+  @apply mb-4 text-gray-600 leading-relaxed;
+}
+
+.legal-content ul {
+  @apply mb-6 space-y-2 pl-0;
+}
+
+.legal-content ul li {
+  @apply relative pl-6 text-gray-600;
+}
+
+.legal-content ul li::before {
+  content: '';
+  @apply absolute left-0 top-2.5 w-2 h-2 rounded-full bg-gradient-to-r from-primary-start to-primary-end;
+}
+
+.legal-content ol {
+  @apply mb-6 space-y-2 pl-6 list-decimal;
+}
+
+.legal-content ol li {
+  @apply text-gray-600 pl-2;
+}
+
+.legal-content a {
+  @apply text-primary-start font-medium hover:underline;
+}
+
+.legal-content strong {
+  @apply font-semibold text-gray-800;
+}
+
+.legal-content table {
+  @apply w-full border-collapse my-6 text-sm;
+}
+
+.legal-content table th {
+  @apply bg-gray-50 text-left p-3 font-semibold text-gray-900 border border-gray-200;
+}
+
+.legal-content table td {
+  @apply p-3 border border-gray-200 text-gray-600;
+}
+
+.legal-content blockquote {
+  @apply border-l-4 border-primary-start bg-gray-50 p-4 my-6 italic text-gray-700;
+}
+
+/* Section Cards for Legal Content */
+.legal-section-card {
+  @apply bg-gray-50 rounded-xl p-6 my-6 border border-gray-100;
+}
+
+.legal-section-card h4 {
+  @apply font-semibold text-gray-900 mb-3;
+}
+
+/* Info Box */
+.legal-info-box {
+  @apply bg-blue-50 border border-blue-100 rounded-xl p-5 my-6;
+}
+
+.legal-info-box.warning {
+  @apply bg-amber-50 border-amber-100;
+}
+
+.legal-info-box.success {
+  @apply bg-green-50 border-green-100;
+}
+
+/* Highlight Box */
+.legal-highlight {
+  @apply bg-gradient-to-r from-primary-start/5 to-primary-end/5 border-l-4 border-primary-start p-5 my-6 rounded-r-xl;
+}
+

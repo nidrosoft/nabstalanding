@@ -1,21 +1,40 @@
 import LegalLayout from '@/components/layout/LegalLayout'
+import { Setting4 } from 'iconsax-react'
 
 export const metadata = {
   title: 'Cookie Policy - nabsta',
   description: 'Learn how nabsta uses cookies and similar technologies.',
 }
 
+const tableOfContents = [
+  { id: 'what-are-cookies', title: '1. What Are Cookies?' },
+  { id: 'how-we-use', title: '2. How We Use Cookies' },
+  { id: 'types', title: '3. Types of Cookies We Use' },
+  { id: 'third-party', title: '4. Third-Party Cookies' },
+  { id: 'mobile', title: '5. Mobile App Technologies' },
+  { id: 'managing', title: '6. Managing Your Preferences' },
+  { id: 'do-not-track', title: '7. Do Not Track' },
+  { id: 'updates', title: '8. Updates to This Policy' },
+  { id: 'contact', title: '9. Contact Us' },
+]
+
 export default function CookiePolicy() {
   return (
-    <LegalLayout title="Cookie Policy" lastUpdated="December 2, 2024">
-      <h2>1. What Are Cookies?</h2>
+    <LegalLayout 
+      title="Cookie Policy" 
+      subtitle="We use cookies and similar technologies to improve your experience. Learn how we use them and how you can control them."
+      lastUpdated="December 2, 2024"
+      icon={<Setting4 size={28} className="text-white" variant="Bold" />}
+      tableOfContents={tableOfContents}
+    >
+      <h2 id="what-are-cookies">1. What Are Cookies?</h2>
       <p>
         Cookies are small text files that are stored on your device (computer, tablet, or mobile phone) when 
         you visit a website or use an application. They are widely used to make websites and apps work more 
         efficiently, provide a better user experience, and give us information about how you use our Service.
       </p>
 
-      <h2>2. How We Use Cookies</h2>
+      <h2 id="how-we-use">2. How We Use Cookies</h2>
       <p>nabsta uses cookies and similar technologies for the following purposes:</p>
 
       <h3>2.1 Essential Cookies</h3>
@@ -66,7 +85,7 @@ export default function CookiePolicy() {
         <li>Measure the effectiveness of advertising campaigns</li>
       </ul>
 
-      <h2>3. Types of Cookies We Use</h2>
+      <h2 id="types">3. Types of Cookies We Use</h2>
       <table className="w-full border-collapse border border-gray-200 my-4">
         <thead>
           <tr className="bg-gray-50">
@@ -99,7 +118,7 @@ export default function CookiePolicy() {
         </tbody>
       </table>
 
-      <h2>4. Third-Party Cookies</h2>
+      <h2 id="third-party">4. Third-Party Cookies</h2>
       <p>
         Some cookies are placed by third-party services that appear on our pages. We use the following 
         third-party services that may set cookies:
@@ -114,7 +133,7 @@ export default function CookiePolicy() {
         these providers for more information.
       </p>
 
-      <h2>5. Mobile App Technologies</h2>
+      <h2 id="mobile">5. Mobile App Technologies</h2>
       <p>
         In our mobile application, we use similar technologies to cookies, including:
       </p>
@@ -127,7 +146,7 @@ export default function CookiePolicy() {
         These technologies serve similar purposes to cookies and are subject to the same policies.
       </p>
 
-      <h2>6. Managing Your Cookie Preferences</h2>
+      <h2 id="managing">6. Managing Your Cookie Preferences</h2>
       <h3>6.1 Browser Settings</h3>
       <p>
         Most web browsers allow you to control cookies through their settings. You can:
@@ -160,21 +179,21 @@ export default function CookiePolicy() {
         <li><a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noopener noreferrer">Network Advertising Initiative Opt-Out</a></li>
       </ul>
 
-      <h2>7. Do Not Track</h2>
+      <h2 id="do-not-track">7. Do Not Track</h2>
       <p>
         Some browsers have a "Do Not Track" feature that signals to websites that you do not want your 
         online activity tracked. Currently, there is no industry standard for how companies should respond 
         to Do Not Track signals. At this time, we do not respond to Do Not Track signals.
       </p>
 
-      <h2>8. Updates to This Policy</h2>
+      <h2 id="updates">8. Updates to This Policy</h2>
       <p>
         We may update this Cookie Policy from time to time to reflect changes in our practices or for 
         operational, legal, or regulatory reasons. We will notify you of any material changes by posting 
         the updated policy on this page with a new "Last updated" date.
       </p>
 
-      <h2>9. Contact Us</h2>
+      <h2 id="contact">9. Contact Us</h2>
       <p>
         If you have any questions about our use of cookies or this Cookie Policy, please contact us at:
       </p>

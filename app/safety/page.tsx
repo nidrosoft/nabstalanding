@@ -1,20 +1,40 @@
 import LegalLayout from '@/components/layout/LegalLayout'
+import { ShieldTick } from 'iconsax-react'
 
 export const metadata = {
   title: 'Safety Tips - nabsta',
   description: 'Learn how to stay safe when buying and selling on nabsta.',
 }
 
+const tableOfContents = [
+  { id: 'meeting', title: 'Meeting In Person' },
+  { id: 'payment', title: 'Payment Safety' },
+  { id: 'protecting', title: 'Protecting Your Information' },
+  { id: 'buying', title: 'Buying Safely' },
+  { id: 'selling', title: 'Selling Safely' },
+  { id: 'reporting', title: 'Reporting Issues' },
+  { id: 'emergency', title: 'Emergency Situations' },
+  { id: 'contact', title: 'Contact Us' },
+]
+
 export default function SafetyTips() {
   return (
-    <LegalLayout title="Safety Tips" lastUpdated="December 2, 2024">
-      <p className="text-lg">
-        At nabsta, your safety is our top priority. While we work hard to create a secure platform, 
-        it's important to take precautions when meeting people from the internet. Follow these guidelines 
-        to have safe and successful transactions.
-      </p>
+    <LegalLayout 
+      title="Safety Tips" 
+      subtitle="Your safety is our top priority. Follow these guidelines to have safe and successful transactions on nabsta."
+      lastUpdated="December 2, 2024"
+      icon={<ShieldTick size={28} className="text-white" variant="Bold" />}
+      tableOfContents={tableOfContents}
+    >
+      <div className="legal-highlight">
+        <p className="text-lg font-medium text-gray-800 mb-0">
+          At nabsta, your safety is our top priority. While we work hard to create a secure platform, 
+          it's important to take precautions when meeting people from the internet. Follow these guidelines 
+          to have safe and successful transactions.
+        </p>
+      </div>
 
-      <h2>🤝 Meeting In Person</h2>
+      <h2 id="meeting">Meeting In Person</h2>
       
       <h3>Choose Safe Meeting Locations</h3>
       <ul>
@@ -38,7 +58,7 @@ export default function SafetyTips() {
         <li>Watch for red flags like pressure to meet quickly, requests to meet in isolated areas, or reluctance to answer questions.</li>
       </ul>
 
-      <h2>💰 Payment Safety</h2>
+      <h2 id="payment">Payment Safety</h2>
 
       <h3>Secure Payment Methods</h3>
       <ul>
@@ -56,7 +76,7 @@ export default function SafetyTips() {
         <li><strong>Shipping scams:</strong> Be cautious of requests to ship items, especially with unusual payment arrangements.</li>
       </ul>
 
-      <h2>📱 Protecting Your Information</h2>
+      <h2 id="protecting">Protecting Your Information</h2>
 
       <h3>Personal Information</h3>
       <ul>
@@ -73,7 +93,7 @@ export default function SafetyTips() {
         <li>Report any suspicious activity immediately.</li>
       </ul>
 
-      <h2>🛍️ Buying Safely</h2>
+      <h2 id="buying">Buying Safely</h2>
 
       <h3>Before You Buy</h3>
       <ul>
@@ -91,7 +111,7 @@ export default function SafetyTips() {
         <li><strong>Get a receipt:</strong> For expensive items, ask for a written receipt.</li>
       </ul>
 
-      <h2>💼 Selling Safely</h2>
+      <h2 id="selling">Selling Safely</h2>
 
       <h3>Creating Listings</h3>
       <ul>
@@ -109,7 +129,7 @@ export default function SafetyTips() {
         <li>Trust your judgment about potential buyers.</li>
       </ul>
 
-      <h2>🚨 Reporting Issues</h2>
+      <h2 id="reporting">Reporting Issues</h2>
 
       <h3>When to Report</h3>
       <p>Report users or listings if you encounter:</p>
@@ -129,7 +149,7 @@ export default function SafetyTips() {
         <li>For urgent safety concerns, contact local law enforcement</li>
       </ul>
 
-      <h2>🆘 Emergency Situations</h2>
+      <h2 id="emergency">Emergency Situations</h2>
       <p>
         If you ever feel unsafe during a transaction or encounter criminal activity:
       </p>
@@ -140,7 +160,7 @@ export default function SafetyTips() {
         <li><strong>Document everything:</strong> Save messages, take photos, and note any details that might help authorities.</li>
       </ul>
 
-      <h2>📞 Contact Us</h2>
+      <h2 id="contact">Contact Us</h2>
       <p>
         If you have safety concerns or need to report an issue, please contact us immediately:
       </p>
