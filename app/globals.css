@@ -53,6 +53,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
@@ -62,6 +63,42 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  /* Mobile performance optimizations */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Mobile Performance Optimizations */
+@media (max-width: 768px) {
+  /* Reduce blur effects on mobile for better performance */
+  .blur-3xl {
+    filter: blur(40px) !important;
+  }
+  
+  .blur-2xl {
+    filter: blur(30px) !important;
+  }
+  
+  /* Force GPU acceleration for animated elements */
+  [class*="animate-"],
+  .motion-safe {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+  }
+  
+  /* Reduce animation complexity on mobile */
+  .backdrop-blur-xl {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+  
+  .backdrop-blur-2xl {
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+  }
 }
 
 /* Selection styling */
@@ -485,17 +522,6 @@ img[loading] {
   opacity: 0;
 }
 
-/* Reduce motion for accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 /* Legal Content Styling */
 .legal-content {
   @apply text-gray-600 leading-relaxed;
@@ -587,5 +613,95 @@ img[loading] {
 /* Highlight Box */
 .legal-highlight {
   @apply bg-gradient-to-r from-primary-start/5 to-primary-end/5 border-l-4 border-primary-start p-5 my-6 rounded-r-xl;
+}
+
+/* ================================
+   MOBILE PERFORMANCE OPTIMIZATIONS
+   ================================ */
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Disable heavy animations on mobile */
+  .animate-float,
+  .animate-pulse-slow,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  
+  /* Reduce blur intensity for performance */
+  .blur-3xl {
+    filter: blur(32px) !important;
+  }
+  
+  .blur-2xl {
+    filter: blur(24px) !important;
+  }
+  
+  /* Optimize backdrop blur */
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl,
+  .backdrop-blur-3xl {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  
+  /* Force hardware acceleration */
+  section,
+  .motion-element {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  
+  /* Optimize shadows on mobile */
+  .shadow-2xl {
+    box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .shadow-xl {
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Smoother scrolling */
+  html {
+    scroll-behavior: auto;
+  }
+  
+  /* Reduce gradient complexity */
+  .bg-gradient-conic {
+    background: linear-gradient(135deg, var(--primary-start), var(--primary-end)) !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Disable hover effects on touch devices */
+  .group:hover .group-hover\:scale-110 {
+    transform: none !important;
+  }
+  
+  /* Faster transitions for touch */
+  * {
+    transition-duration: 0.15s !important;
+  }
+  
+  /* Remove hover animations */
+  .hover\:scale-105:hover,
+  .hover\:scale-110:hover {
+    transform: none !important;
+  }
 }
 

@@ -50,10 +50,10 @@ export default function Problem() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left - Visual */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
             className="relative"
           >
             {/* Frustrated User Illustration */}

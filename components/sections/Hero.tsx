@@ -3,17 +3,21 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { Apple, GooglePlay, Star1, ArrowDown } from 'iconsax-react'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null)
+  const isMobile = useIsMobile()
+  
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   })
 
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200])
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95])
+  // Disable parallax on mobile for better performance
+  const y = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 200])
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, isMobile ? 1 : 0])
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, isMobile ? 1 : 0.95])
 
   return (
     <section
@@ -22,8 +26,8 @@ export default function Hero() {
     >
       {/* Premium Background */}
       <div className="absolute inset-0 bg-[#FAFBFC]">
-        {/* Animated Gradient Mesh */}
-        <div className="absolute inset-0 overflow-hidden">
+        {/* Animated Gradient Mesh - Hidden on mobile for performance */}
+        <div className="absolute inset-0 overflow-hidden hidden md:block">
           <motion.div
             animate={{ 
               scale: [1, 1.2, 1],
@@ -34,21 +38,16 @@ export default function Hero() {
           />
         </div>
         
-        {/* Gradient Orbs */}
-        <motion.div
-          animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-br from-primary-start/25 to-primary-end/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"
+        {/* Gradient Orbs - Static on mobile, animated on desktop */}
+        <div
+          className="absolute top-0 right-0 w-[500px] md:w-[800px] h-[500px] md:h-[800px] bg-gradient-to-br from-primary-start/25 to-primary-end/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"
         />
-        <motion.div
-          animate={{ x: [0, -20, 0], y: [0, 30, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-blue-500/15 to-purple-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"
+        <div
+          className="absolute bottom-0 left-0 w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-gradient-to-tr from-blue-500/15 to-purple-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"
         />
-        <motion.div
-          animate={{ x: [0, 40, 0], y: [0, -40, 0] }}
-          transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-gradient-to-br from-amber-500/10 to-rose-500/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
+        {/* Third orb - hidden on mobile */}
+        <div
+          className="hidden md:block absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-gradient-to-br from-amber-500/10 to-rose-500/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
         />
         
         {/* Grid Pattern */}
@@ -60,28 +59,30 @@ export default function Hero() {
           }}
         />
         
-        {/* Floating 3D Elements */}
-        <motion.div
-          animate={{ y: [-20, 20, -20], rotate: [0, 10, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/4 left-[10%] w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-start to-primary-end opacity-20 shadow-xl"
-          style={{ transform: 'perspective(1000px) rotateX(20deg) rotateY(-20deg)' }}
-        />
-        <motion.div
-          animate={{ y: [20, -20, 20], rotate: [0, -15, 0], scale: [1, 0.9, 1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/3 right-[15%] w-28 h-28 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 opacity-15 shadow-xl"
-        />
-        <motion.div
-          animate={{ y: [-15, 25, -15], rotate: [0, 20, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-1/3 left-[20%] w-16 h-16 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 opacity-20 shadow-xl"
-        />
-        <motion.div
-          animate={{ y: [10, -30, 10], rotate: [0, -10, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-1/4 right-[25%] w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 opacity-15 shadow-xl"
-        />
+        {/* Floating 3D Elements - Hidden on mobile for performance */}
+        <div className="hidden md:block">
+          <motion.div
+            animate={{ y: [-20, 20, -20], rotate: [0, 10, 0], scale: [1, 1.1, 1] }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-1/4 left-[10%] w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-start to-primary-end opacity-20 shadow-xl"
+            style={{ transform: 'perspective(1000px) rotateX(20deg) rotateY(-20deg)' }}
+          />
+          <motion.div
+            animate={{ y: [20, -20, 20], rotate: [0, -15, 0], scale: [1, 0.9, 1] }}
+            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-1/3 right-[15%] w-28 h-28 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 opacity-15 shadow-xl"
+          />
+          <motion.div
+            animate={{ y: [-15, 25, -15], rotate: [0, 20, 0] }}
+            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute bottom-1/3 left-[20%] w-16 h-16 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 opacity-20 shadow-xl"
+          />
+          <motion.div
+            animate={{ y: [10, -30, 10], rotate: [0, -10, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute bottom-1/4 right-[25%] w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 opacity-15 shadow-xl"
+          />
+        </div>
       </div>
 
       <motion.div
